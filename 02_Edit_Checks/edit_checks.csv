@@ -1,0 +1,16 @@
+check_id,form,variable,logic_condition,severity,query_text_site,cdm_notes
+EC_DM_01,DM,SUBJID,"SUBJID is missing or not unique across DM",Critical,"Subject ID is missing or duplicated. Please verify and confirm the unique screening/subject ID.",Primary key check
+EC_DM_02,DM,ICF_DT,"ICF_DT is missing or in the future (> current date)",Critical,"Informed consent date is missing or after today. Please verify the signed ICF date.",Regulatory requirement
+EC_DM_03,DM,AGE,"AGE < 18 or AGE > 85 at ICF_DT",Major,"Calculated age at consent is outside 18-85 years. Please confirm eligibility against protocol criteria.",Inclusion/exclusion check
+EC_DM_04,DM,SEX,"SEX is not in (M, F) or missing",Major,"Biological sex is missing or invalid. Please confirm value per source records.",Coded field check
+EC_VS_01,VS,VISIT,"VISIT is not in (SCR, BL, W4) or missing",Major,"Visit code is missing or invalid. Please confirm which scheduled visit this assessment represents.",Visit schedule check
+EC_VS_02,VS,VS_DT,"VS_DT < ICF_DT or outside protocol visit window",Major,"Vital signs date is prior to ICF or outside the allowed visit window. Please confirm date and document deviation if applicable.",Cross-form date check
+EC_VS_03,VS,SBP,"SBP < 70 or SBP > 240 or missing",Major,"Systolic blood pressure is outside expected range (70-240 mmHg). Please verify source and re-enter or confirm clinically.",Range check
+EC_VS_04,VS,DBP,"DBP < 40 or DBP > 140 or missing",Major,"Diastolic blood pressure is outside expected range (40-140 mmHg). Please verify source and re-enter or confirm clinically.",Range check
+EC_VS_05,VS,SBP_DBP,"SBP <= DBP",Critical,"Systolic BP is less than or equal to diastolic BP. Please verify both values against source documentation.",Logic check
+EC_LB_01,LB,HBA1C,"HBA1C < 4.0 or HBA1C > 15.0 or missing",Major,"HbA1c value is outside expected range (4.0-15.0%) or missing. Please confirm lab report and units.",Lab range check
+EC_LB_02,LB,HBA1C,"VISIT == BL and HBA1C is missing",Major,"Baseline HbA1c is missing for this subject. Please provide central/local lab result or explain reason not done.",Primary endpoint completeness
+EC_CM_01,CM,CMTRT,"CMTRT is blank while CM_START is populated",Minor,"Concomitant medication start date is entered without medication name. Please enter the drug name.",Completeness check
+EC_CM_02,CM,CM_START,"CM_START is invalid date format or > VS_DT (when linked)",Minor,"Concomitant medication start date appears invalid or inconsistent. Please verify against source records.",Date format/consistency
+EC_AE_01,AE,AE_START,"AE_START < ICF_DT",Critical,"Adverse event start date is prior to informed consent date. Please verify whether this is medical history or update date.",Pre-ICF safety check
+EC_AE_02,AE,AESER,"AESER is missing when AETERM is populated",Critical,"Seriousness indicator (AESER) is missing for a reported AE. Please confirm whether the event meets SAE criteria.",Safety/SAE completeness
