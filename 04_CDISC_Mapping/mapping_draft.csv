@@ -1,0 +1,15 @@
+source_form,source_variable,cdash_domain,cdash_variable,sdtm_domain,sdtm_variable,coding_standard_mock,notes
+DM,subjid,DM,SUBJID,DM,USUBJID,N/A,"Combine study prefix + SUBJID in SDTM (mock)"
+DM,icf_dt,DM,RFICDTC,DM,RFICDTC,ISO 8601,Informed consent date
+DM,age,DM,AGE,DM,AGE,N/A,Age at consent / reference date
+DM,sex,DM,SEX,DM,SEX,CDISC CT,M / F
+VS,visit,VS,VISIT,VS,VISIT,N/A,"SCR, BL, W4"
+VS,vs_dt,VS,VSDAT,VS,VSDTC,ISO 8601,Vital signs collection date
+VS,sbp,VS,VSORRES,VS,VSSTRESN,CDISC CT,Systolic BP (mmHg)
+VS,dbp,VS,VSORRES,VS,VSSTRESN,CDISC CT,Diastolic BP (mmHg)
+LB,hba1c,LB,LBORRES,LB,LBSTRESN,LOINC (mock),HbA1c percentage
+CM,cmtrt,CM,CMTRT,CM,CMDECOD,WHODrug (mock),"Illustrative only; no licensed dictionary used"
+CM,cm_start,CM,CMSTDAT,CM,CMSTDTC,ISO 8601,Concomitant medication start date
+AE,aeterm,AE,AETERM,AE,AEDECOD,MedDRA (mock),"Illustrative only; no licensed dictionary used"
+AE,ae_start,AE,AESTDAT,AE,AESTDTC,ISO 8601,Adverse event start date
+AE,aeser,AE,AESER,AE,AESER,CDISC CT,Y / N serious event flag
